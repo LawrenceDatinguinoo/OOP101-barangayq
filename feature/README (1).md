@@ -10,7 +10,6 @@ Section **IT-2113** · Team **Barangay Q** · Team No. **7**
 
 ![Java](https://img.shields.io/badge/Language-Java-orange)
 ![Platform](https://img.shields.io/badge/Platform-Console-lightgrey)
-![Status](https://img.shields.io/badge/Status-In%20Development-yellowgreen)
 
 </div>
 
