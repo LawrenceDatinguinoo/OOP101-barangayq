@@ -239,7 +239,7 @@ The repository contains the source code, `README`, documentation, UML / class di
 | Name | Signature |
 |---|---|
 | Mark Lawrence M. Datinguinoo | |
-| Christian Dave G. Valenzuela | <img src="assets/sig-christian-white.png#gh-dark-mode-only" width="120" alt="Christian Signature"><img src="assets/sig-christian-black.png#gh-light-mode-only" width="120" alt="Christian Signature"> |
+| Christian Dave G. Valenzuela | <img src="assets/sig-christian.png" width="120" alt="Christian Signature"> |
 | Brando A. Gayeta | |
 
 **Project Status:** ☐ Approved  ☐ Approved with Revisions  ☐ Revise and Resubmit
