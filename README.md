@@ -113,6 +113,16 @@ To develop a Java-based application that will manage separate queues for baranga
 
 ---
 
+## UML Class Diagram
+
+The diagram below shows the eight main classes of BarangayQ, including their attributes, methods, and relationships.
+
+![BarangayQ UML class diagram](barangayq-class-diagram.svg)
+
+[View the full-size UML class diagram](barangayq-class-diagram.svg)
+
+---
+
 ## Program Flow
 
 ### A. Resident Workflow
