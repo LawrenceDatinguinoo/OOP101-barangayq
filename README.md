@@ -23,6 +23,7 @@ Section **IT-2113** · Team **Barangay Q** · Team No. **7**
 - [Target Users](#target-users)
 - [OOP Concepts Applied](#oop-concepts-applied)
 - [Proposed Classes](#proposed-classes)
+- [UML Class Diagram](#uml-class-diagram)
 - [Program Flow](#program-flow)
 - [Getting Started](#getting-started)
 - [Development Schedule](#development-schedule)
