@@ -216,7 +216,7 @@ The completed application will be a **console-based Java program** that uses tex
 |---|---|---|---|
 | Datinguinoo, Mark Lawrence M. | 25-07534 | [@LawrenceDatinguinoo](https://github.com/LawrenceDatinguinoo) | Project Leader |
 | Valenzuela, Christian Dave G. | 25-05150 | [@cdvalenzuela-dev](https://github.com/cdvalenzuela-dev) | Lead Programmer |
-| Gayeta, Brando A. | 25-07423 | Brando Gayeta | System / Design Lead |
+| Gayeta, Brando A. | 25-07423 | [@lallavid](https://github.com/lallavid) | System / Design Lead |
 
 **All members** — Documentation
 
