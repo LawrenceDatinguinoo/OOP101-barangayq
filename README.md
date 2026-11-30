@@ -238,9 +238,9 @@ The repository contains the source code, `README`, documentation, UML / class di
 
 | Name | Signature |
 |---|---|
-| Mark Lawrence M. Datinguinoo | |
+| Mark Lawrence M. Datinguinoo | <img src="assets/sig-mark.png" width="120" alt="Mark Lawrence Signature"> |
 | Christian Dave G. Valenzuela | <img src="assets/sig-christian.png" width="120" alt="Christian Signature"> |
-| Brando A. Gayeta | |
+| Brando A. Gayeta | <img src="assets/sig-brando.png" width="120" alt="Brando Signature"> |
 
 **Project Status:** ☐ Approved  ☐ Approved with Revisions  ☐ Revise and Resubmit
 
