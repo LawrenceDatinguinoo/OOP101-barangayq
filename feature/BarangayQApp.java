@@ -64,7 +64,6 @@ public class BarangayQApp {
         int serviceType = readInt("Enter choice: ", 1, 3) - 1;
 
         String name = readName("Enter your name: ");
-        int age = readInt("Enter your age: ", 1, 120);
 
         System.out.println("Select your status:");
         System.out.println("[1] Regular");
@@ -72,12 +71,8 @@ public class BarangayQApp {
         System.out.println("[3] PWD");
         System.out.println("[4] Pregnant");
         int status = readInt("Enter choice: ", 1, 4);
-
-        if (status == 2 && age < 60) {
-            System.out.println("Senior Citizen priority is for ages 60 and above.");
-            System.out.println("Your ticket will be issued as Regular.");
-            status = 1;
-        }
+        int minimumAge = status == 2 ? 60 : 1;
+        int age = readInt("Enter your age: ", minimumAge, 120);
 
         Resident resident = null;
         try {
