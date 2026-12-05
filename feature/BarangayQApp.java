@@ -11,8 +11,8 @@ public class BarangayQApp {
     private static final String STAFF_CODE = "BRGY2026";
 
     public static void main(String[] args) {
-        staffAccounts.add(new Staff("Maria Santos", "staff1", "pass123"));
-        staffAccounts.add(new Staff("Juan Dela Cruz", "staff2", "pass456"));
+        staffAccounts.add(new Staff("Gojo Satoru", "admin1", "pass123"));
+        staffAccounts.add(new Staff("Ryomen Sukuna", "admin2", "pass456"));
 
         System.out.println("========================================");
         System.out.println("   BARANGAYQ - SMART QUEUE MANAGEMENT   ");
@@ -61,18 +61,45 @@ public class BarangayQApp {
         for (int i = 0; i < QueueManager.SERVICE_NAMES.length; i++) {
             System.out.println("[" + (i + 1) + "] " + QueueManager.SERVICE_NAMES[i]);
         }
-        int serviceType = readInt("Enter choice: ", 1, 3) - 1;
+        System.out.println("[0] Cancel getting a ticket");
+        int serviceChoice = readInt("Enter choice: ", 0, 3);
+        if (serviceChoice == 0) {
+            System.out.println("Ticket request cancelled.");
+            return;
+        }
+        int serviceType = serviceChoice - 1;
 
-        String name = readName("Enter your name: ");
+        String name = readNameOrCancel("Enter your name (or 0 to cancel): ");
+        if (name == null) {
+            System.out.println("Ticket request cancelled.");
+            return;
+        }
 
         System.out.println("Select your status:");
         System.out.println("[1] Regular");
         System.out.println("[2] Senior Citizen");
         System.out.println("[3] PWD");
         System.out.println("[4] Pregnant");
-        int status = readInt("Enter choice: ", 1, 4);
+        System.out.println("[0] Cancel getting a ticket");
+        int status = readInt("Enter choice: ", 0, 4);
+        if (status == 0) {
+            System.out.println("Ticket request cancelled.");
+            return;
+        }
+
         int minimumAge = status == 2 ? 60 : 1;
-        int age = readInt("Enter your age: ", minimumAge, 120);
+        int age;
+        while (true) {
+            age = readInt("Enter your age (or 0 to cancel): ", 0, 120);
+            if (age == 0) {
+                System.out.println("Ticket request cancelled.");
+                return;
+            }
+            if (age >= minimumAge) {
+                break;
+            }
+            System.out.println("Senior Citizen priority is for ages 60 and above.");
+        }
 
         Resident resident = null;
         try {
@@ -488,7 +515,7 @@ public class BarangayQApp {
                 if (number >= min && number <= max) {
                     return number;
                 }
-                System.out.println("Please enter a number from " + min + " to " + max + ".");
+                System.out.println("Your not a senior citizen, Please enter a number from " + min + " to " + max + ".");
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input. Please enter numbers only.");
             }
@@ -501,6 +528,20 @@ public class BarangayQApp {
             String input = scanner.nextLine();
             if (!input.trim().isEmpty()) {
                 return input.trim();
+            }
+            System.out.println("Name cannot be empty.");
+        }
+    }
+
+    private static String readNameOrCancel(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String input = scanner.nextLine().trim();
+            if (input.equals("0")) {
+                return null;
+            }
+            if (!input.isEmpty()) {
+                return input;
             }
             System.out.println("Name cannot be empty.");
         }
