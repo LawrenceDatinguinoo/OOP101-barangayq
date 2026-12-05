@@ -25,9 +25,10 @@ public class BarangayQApp {
             System.out.println("[1] Get a ticket");
             System.out.println("[2] Track my ticket");
             System.out.println("[3] View display board");
-            System.out.println("[4] Staff Portal (login / sign up)");
+            System.out.println("[4] Cancel my ticket");
+            System.out.println("[5] Staff Portal (login / sign up)");
             System.out.println("[0] Exit");
-            int choice = readInt("Enter choice: ", 0, 4);
+            int choice = readInt("Enter choice: ", 0, 5);
 
             switch (choice) {
                 case 1:
@@ -40,6 +41,9 @@ public class BarangayQApp {
                     showDisplayBoard();
                     break;
                 case 4:
+                    cancelTicket();
+                    break;
+                case 5:
                     staffPortal();
                     break;
                 case 0:
@@ -180,11 +184,43 @@ public class BarangayQApp {
             System.out.println(">>> It is your turn! Please go to Counter " + counter.getCounterNumber() + ".");
         } else if (status.equals(Ticket.COMPLETED)) {
             System.out.println("Your transaction is done. Thank you!");
+        } else if (status.equals(Ticket.CANCELLED)) {
+            System.out.println("This ticket was cancelled and is no longer in the queue.");
         } else {
             System.out.println("Your ticket was skipped because you were not at the counter when called.");
             System.out.println("Please get a new ticket.");
         }
         System.out.println("=====================================");
+    }
+
+    private static void cancelTicket() {
+        System.out.println();
+        System.out.println("--- CANCEL MY TICKET ---");
+        System.out.print("Enter your ticket number (example BC-001): ");
+        String number = scanner.nextLine().trim();
+
+        Ticket ticket = manager.findTicket(number);
+        if (ticket == null) {
+            System.out.println("Ticket not found. Please check the number and try again.");
+            return;
+        }
+        if (!ticket.getStatus().equals(Ticket.WAITING)) {
+            System.out.println("Only waiting tickets can be cancelled. Current status: "
+                    + ticket.getStatus());
+            return;
+        }
+
+        int confirmation = readInt("Cancel ticket " + ticket.getTicketNumber()
+                + "? [1] Yes, [0] No: ", 0, 1);
+        if (confirmation == 0) {
+            System.out.println("Ticket cancellation aborted.");
+            return;
+        }
+        if (manager.cancelTicket(ticket)) {
+            System.out.println("Ticket " + ticket.getTicketNumber() + " cancelled.");
+        } else {
+            System.out.println("This ticket can no longer be cancelled.");
+        }
     }
 
     private static void showNowServing(int serviceType) {
@@ -493,6 +529,7 @@ public class BarangayQApp {
         System.out.println("Total served         : " + manager.countByStatus(Ticket.COMPLETED));
         System.out.println("  - Priority served  : " + manager.countPriorityServed());
         System.out.println("Total skipped        : " + manager.countByStatus(Ticket.SKIPPED));
+        System.out.println("Total cancelled     : " + manager.countByStatus(Ticket.CANCELLED));
         System.out.println("Total waiting        : " + manager.getTotalWaiting());
         System.out.println("Currently being served: " + manager.countByStatus(Ticket.SERVING));
         System.out.println("Average waiting time : " + QueueManager.formatTime(manager.getAverageWaitMillis(-1)));

@@ -69,7 +69,7 @@ To develop a Java-based application that will manage separate queues for baranga
 | **Counter Staff Management Dashboard** | A staff menu where barangay personnel select and open a counter, view the waiting list for their service, and use the Call Next, Completed, and Skipped options. The counter menu shows the status of the counter and the ticket currently being served, and the waiting list shows the tickets still in line. |
 | **Service Reporting & Analytics** | The system records when each ticket was issued, called, and finished, including completed and skipped tickets. From these records it generates summary reports such as the average waiting time per service, the number of residents served per service, the number of skipped tickets, and the number of priority residents served. The number of regular residents served can be derived by subtracting priority residents served from the total served. Average waiting time is measured from ticket issuance to calling and includes all called tickets, including those still being served or later skipped. These reports can help staff review service activity during the current session. |
 | **Staff Login and Sign-up** | Barangay staff create an account using a staff code and log in with a username and password before they can manage counters or view reports. |
-| **Ticket Tracking and Display Board** | Residents can track their ticket by ticket number to see its position, status, and estimated waiting time. They can also view a display board showing what each counter is serving and the waiting line per service. The waiting line shows ticket numbers only, with no resident names. Priority tickets show a generic *Priority* tag instead of the specific category. |
+| **Ticket Tracking, Cancellation, and Display Board** | Residents can track their ticket by ticket number to see its position, status, and estimated waiting time. They can cancel a waiting ticket from the resident menu; tickets already serving or finished cannot be cancelled. They can also view a display board showing what each counter is serving and the waiting line per service. The waiting line shows ticket numbers only, with no resident names. Priority tickets show a generic *Priority* tag instead of the specific category. |
 
 ---
 
@@ -77,7 +77,7 @@ To develop a Java-based application that will manage separate queues for baranga
 
 | Target User | How They Will Use the System |
 |---|---|
-| **Senior Citizens** | A resident selects a service, enters their name and age, and selects the Senior Citizen category. If the age entered is at least 60, the ticket is marked as priority and placed ahead of waiting regular tickets for that service. If the entered age is below 60, the current application issues a regular ticket. |
+| **Senior Citizens** | A resident selects a service, enters their name, and selects the Senior Citizen category. The age prompt then requires an age from 60 to 120 before a priority ticket is issued and placed ahead of waiting regular tickets for that service. |
 | **Pregnant Woman** | A pregnant resident selects a service, enters their name and age, and chooses the Pregnant category. The system marks the ticket as priority and displays its number, queue position, and an estimated waiting time. |
 | **Person With Disabilities** | A resident selects PWD when prompted for their category. The system places the priority ticket ahead of regular tickets waiting for the same service. Any verification of eligibility is handled separately by barangay staff and is outside the application. |
 | **Regular Residents** | A regular resident chooses *Get a ticket* from the main menu, selects the needed service (Barangay Clearance, Certificate of Residency, or Complaints), enters their name and age, and chooses the Regular category. The system issues a standard ticket with a queue number and an estimated waiting time. The ticket is placed behind all priority tickets but is still served in the order it arrived among regular tickets. |
@@ -129,10 +129,10 @@ The diagram below shows the eight main classes of BarangayQ, including their att
 ### A. Resident Workflow
 
 1. **Service Selection** — Residents visiting the barangay select the specific service they require from the system.
-2. **Information Input** — The user enters their personal details, including their name and age.
+2. **Information Input** — The user enters their name and age. They can enter `0` or choose the cancel option during ticket entry to return to the main menu without getting a ticket.
 3. **Resident Status Selection** — The user selects their queue classification, either as a Regular Resident or a Priority Resident (specifically categorized under Senior Citizen, PWD, or Pregnant).
 4. **Ticket Generation** — Upon form submission, the system issues a digital queue ticket displaying the ticket number, requested service, current queue position, and estimated wait time.
-5. **Queue Tracking & Monitoring** — Users monitor their real-time status through the *Track My Ticket* section.
+5. **Queue Tracking & Monitoring** — Users monitor their real-time status through the *Track My Ticket* section or cancel a waiting ticket through *Cancel my ticket*.
 
 ### B. Staff Workflow
 

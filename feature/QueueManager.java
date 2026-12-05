@@ -130,6 +130,21 @@ public class QueueManager {
         return ticket;
     }
 
+    public boolean cancelTicket(Ticket ticket) {
+        if (ticket == null || !Ticket.WAITING.equals(ticket.getStatus())) {
+            return false;
+        }
+
+        ArrayList<Ticket> queue = getQueue(ticket.getServiceType());
+        if (!queue.remove(ticket)) {
+            return false;
+        }
+
+        ticket.setStatus(Ticket.CANCELLED);
+        ticket.setTimeFinished(System.currentTimeMillis());
+        return true;
+    }
+
     public void completeCurrent(Counter counter) {
         Ticket ticket = counter.getCurrentTicket();
         if (ticket != null) {

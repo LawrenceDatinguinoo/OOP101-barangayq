@@ -4,6 +4,7 @@ public class Ticket {
     public static final String SERVING = "SERVING";
     public static final String COMPLETED = "COMPLETED";
     public static final String SKIPPED = "SKIPPED";
+    public static final String CANCELLED = "CANCELLED";
 
     private String ticketNumber;
     private int serviceType;
